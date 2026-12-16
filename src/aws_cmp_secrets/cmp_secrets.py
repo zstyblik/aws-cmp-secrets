@@ -177,7 +177,10 @@ def main():
     logging.basicConfig(level=args.log_level, stream=sys.stdout)
     logger = logging.getLogger("aws_secrets_manager_diff")
 
-    aws_session = boto3.Session(region_name=args.aws_region_name)
+    aws_session = boto3.Session(
+        profile_name=args.aws_profile,
+        region_name=args.aws_region_name,
+    )
     if args.interactive:
         aws_session = mfa_auth(logger, aws_session, args.aws_region_name)
 
@@ -215,6 +218,13 @@ def parse_args() -> argparse.Namespace:
         dest="aws_region_name",
         type=str,
         help="Name of AWS region.",
+    )
+    parser.add_argument(
+        "--profile",
+        default=None,
+        dest="aws_profile",
+        type=str,
+        help="Name of AWS CLI/SDK profile.",
     )
     parser.add_argument(
         "-i",

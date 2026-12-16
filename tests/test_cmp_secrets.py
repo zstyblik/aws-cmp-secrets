@@ -379,6 +379,7 @@ def test_main_no_mfa(mock_mfa_auth, mock_get_secret, mock_new_session, capsys):
     * retcode
     """
     aws_region = "pyregion"
+    aws_profile = None
     secret_name1 = "py/test/one"
     version_id1 = "abc123"
     secret_name2 = "py/test/one"
@@ -419,7 +420,10 @@ def test_main_no_mfa(mock_mfa_auth, mock_get_secret, mock_new_session, capsys):
 
     assert isinstance(exception, SystemExit) is True
     assert exception.code == 1
-    mock_new_session.assert_called_once_with(region_name=aws_region)
+    mock_new_session.assert_called_once_with(
+        profile_name=aws_profile,
+        region_name=aws_region,
+    )
     mock_session.client.assert_called_once_with("secretsmanager")
     mock_mfa_auth.assert_not_called()
     expected_calls = [
@@ -445,6 +449,7 @@ def test_main_masked(mock_mfa_auth, mock_get_secret, mock_new_session, capsys):
     * retcode
     """
     aws_region = "pyregion"
+    aws_profile = None
     secret_name1 = "py/test/one"
     version_id1 = "abc123"
     secret_name2 = "py/test/one"
@@ -486,7 +491,10 @@ def test_main_masked(mock_mfa_auth, mock_get_secret, mock_new_session, capsys):
 
     assert isinstance(exception, SystemExit) is True
     assert exception.code == 1
-    mock_new_session.assert_called_once_with(region_name=aws_region)
+    mock_new_session.assert_called_once_with(
+        profile_name=aws_profile,
+        region_name=aws_region,
+    )
     mock_session.client.assert_called_once_with("secretsmanager")
     mock_mfa_auth.assert_not_called()
     expected_calls = [
@@ -513,6 +521,7 @@ def test_main_with_mfa(
     * retcode
     """
     aws_region = None
+    aws_profile = None
     secret_name1 = "py/test/one"
     version_id1 = ""
     secret_name2 = "py/test/two"
@@ -548,7 +557,10 @@ def test_main_with_mfa(
 
     assert isinstance(exception, SystemExit) is True
     assert exception.code == 0
-    mock_new_session.assert_called_once_with(region_name=aws_region)
+    mock_new_session.assert_called_once_with(
+        profile_name=aws_profile,
+        region_name=aws_region,
+    )
     mock_temp_session.client.assert_called_once_with("secretsmanager")
     mock_mfa_auth.assert_called()
     expected_calls = [
